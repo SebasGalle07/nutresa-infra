@@ -1,0 +1,23 @@
+services:
+  web:
+    image: nginx:latest
+    container_name: nutresa-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./web:/usr/share/nginx/html
+    restart: unless-stopped
+
+  db:
+    image: postgres:16
+    container_name: nutresa-db
+    environment:
+      POSTGRES_DB: nutresa_db
+      POSTGRES_USER: nutresa_user
+      POSTGRES_PASSWORD: Nutresa2026*
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  db_data:

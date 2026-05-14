@@ -1,0 +1,9 @@
+# Backups generados
+backups/*.tar.gz
+
+# Logs generados
+logs/*.log
+
+# Archivos temporales
+*.tmp
+*.bak
